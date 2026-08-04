@@ -31,10 +31,11 @@ function useLocale(): Locale {
 const PROJECT_DATA = {
 	id: 'quote-collector',
 	path: '/browser-extensions/quote-collector',
-	accent: '#5FA8A0',
+	accent: '#C97B87',
 	stack: ['JavaScript'],
 	date: new Date(2026, 7, 1),
-	url: 'https://google.com',
+	url: 'another time',
+	github: 'https://github.com/YNGZU/quote-collector',
 };
 
 const TEXT: Record<
@@ -102,10 +103,10 @@ const TEXT: Record<
 		name: 'Dinak Victor',
 	},
 	ru: {
-		title: 'Сайт Портфолио',
-		category: 'Сайты',
+		title: 'Коллекционер цитат',
+		category: 'Расширения для браузера',
 		description:
-			'Полноценный сайт-портфолио, созданный для демонстрации личных проектов и технических навыков. Разработан с упором на производительность, доступность и чистую эстетику.',
+			'Коллекционер цитат поможет вам с легкостью собирать и систематизировать значимые цитаты и фрагменты текста с любого веб-сайта. Независимо от того, занимаетесь ли вы исследованиями, пишете, вдохновляетесь или просто сохраняете памятные строки, Quote Collector обеспечивает структурированность и доступность ваших цитат.',
 		stackLabel: 'Стек',
 		backLabel: '← На главную',
 		featuresTitle: 'Функции и возможности',
@@ -337,9 +338,20 @@ export default function ProjectPage() {
 					</motion.p>
 
 					<motion.div {...fadeUp(0.23)} className="mt-6 font-mono text-xs">
+						<span className="text-ink-faint">GitHub: </span>
+						<a
+							href={PROJECT_DATA.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-ink-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+						>
+							{PROJECT_DATA.github.replace('https://', '')}
+						</a>
+					</motion.div>
+					<motion.div {...fadeUp(0.23)} className="mt-1 font-mono text-xs">
 						<span className="text-ink-faint">Try it: </span>
 						<a
-							href={PROJECT_DATA.url}
+							href="#"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="text-ink-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

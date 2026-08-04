@@ -41,7 +41,8 @@ const PROJECT_DATA = {
 		'Framer Motion',
 	],
 	date: new Date(2026, 6, 20),
-	url: 'https://google.com',
+	url: 'https://site-portfolio-delta-one.vercel.app',
+	github: 'https://github.com/YNGZU/site-portfolio',
 };
 
 const TEXT: Record<
@@ -305,6 +306,17 @@ export default function ProjectPage() {
 					</motion.p>
 
 					<motion.div {...fadeUp(0.23)} className="mt-6 font-mono text-xs">
+						<span className="text-ink-faint">GitHub: </span>
+						<a
+							href={PROJECT_DATA.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-ink-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+						>
+							{PROJECT_DATA.github.replace('https://', '')}
+						</a>
+					</motion.div>
+					<motion.div {...fadeUp(0.23)} className="mt-1 font-mono text-xs">
 						<span className="text-ink-faint">Try it: </span>
 						<a
 							href={PROJECT_DATA.url}
