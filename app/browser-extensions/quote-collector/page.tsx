@@ -5,10 +5,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
-// ---------------------------------------------------------
-// Types & Logic
-// ---------------------------------------------------------
-
 type Locale = 'en' | 'ru';
 
 function useLocale(): Locale {
@@ -23,10 +19,6 @@ function useLocale(): Locale {
 
 	return locale;
 }
-
-// ---------------------------------------------------------
-// Content Data
-// ---------------------------------------------------------
 
 const PROJECT_DATA = {
 	id: 'quote-collector',
@@ -135,10 +127,6 @@ const TEXT: Record<
 	},
 };
 
-// ---------------------------------------------------------
-// Shared Components
-// ---------------------------------------------------------
-
 function Tag({ children }: { children: ReactNode }) {
 	return (
 		<span className="rounded border border-line bg-surface px-2 py-1 font-mono text-[11px] tracking-wide text-ink-soft">
@@ -156,10 +144,6 @@ function CategoryDot({ color }: { color: string }) {
 		/>
 	);
 }
-
-// ---------------------------------------------------------
-// Carousel Component
-// ---------------------------------------------------------
 
 function Carousel({ images }: { images: string[] }) {
 	const [index, setIndex] = useState(0);
@@ -227,10 +211,6 @@ function Carousel({ images }: { images: string[] }) {
 	);
 }
 
-// ---------------------------------------------------------
-// Feature Block Component
-// ---------------------------------------------------------
-
 function FeatureBlock({
 	title,
 	description,
@@ -261,10 +241,6 @@ function FeatureBlock({
 		</motion.div>
 	);
 }
-
-// ---------------------------------------------------------
-// Project Page Main Component
-// ---------------------------------------------------------
 
 export default function ProjectPage() {
 	const reduceMotion = Boolean(useReducedMotion());

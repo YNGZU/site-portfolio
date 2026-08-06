@@ -4,10 +4,6 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
-// ---------------------------------------------------------
-// Types
-// ---------------------------------------------------------
-
 type Locale = 'en' | 'ru';
 
 interface Project {
@@ -26,13 +22,6 @@ interface Category {
 	projects: Project[];
 }
 
-// ---------------------------------------------------------
-// Locale detection — mirrors the theme approach: defaults to
-// 'en' on first render (server + client match, no hydration
-// mismatch), then corrects itself after mount based on the
-// visitor's browser/system language. No manual switch.
-// ---------------------------------------------------------
-
 function useLocale(): Locale {
 	const [locale, setLocale] = useState<Locale>('en');
 
@@ -46,8 +35,8 @@ function useLocale(): Locale {
 	return locale;
 }
 
-// Russian has 3 plural forms (1 / 2-4 / 5+ with the 11-14 exception);
-// English only has 2. This picks the right one for a given count.
+
+// This picks the right plural forms for a given count.
 function pluralize(
 	n: number,
 	locale: Locale,
@@ -70,13 +59,6 @@ function formatMonthYear(date: Date, locale: Locale): string {
 		year: 'numeric',
 	}).format(date);
 }
-
-// ---------------------------------------------------------
-// Placeholder content — swap in your own details.
-// Structural data (ids, dates, stack, accent colors) lives
-// here; translated copy lives in the dictionaries below,
-// keyed by the same ids.
-// ---------------------------------------------------------
 
 const HANDLE = 'dinakvictor';
 
@@ -132,7 +114,7 @@ const STACK = [
 	'JavaScript',
 ];
 
-const UPDATED_AT = new Date(2026, 6, 1); // July 2026
+const UPDATED_AT = new Date(2026, 6, 1);
 
 const CATEGORIES: Category[] = [
 	{
@@ -277,10 +259,7 @@ function buildStatus(
 	return `${projectCount} ${projectWord} indexed · ${categoryCount} ${categoryWord} · ${toolCount} ${toolWord} · updated ${dateStr}`;
 }
 
-// ---------------------------------------------------------
 // Small shared pieces
-// ---------------------------------------------------------
-
 function Tag({ children }: { children: ReactNode }) {
 	return (
 		<span className="rounded border border-line bg-surface px-2 py-1 font-mono text-[11px] tracking-wide text-ink-soft">
@@ -336,10 +315,6 @@ function CopyableEmail({ email }: { email: string }) {
 	);
 }
 
-// ---------------------------------------------------------
-// Project card
-// ---------------------------------------------------------
-
 function ProjectCard({
 	project,
 	accent,
@@ -387,9 +362,6 @@ function ProjectCard({
 		</Link>
 	);
 }
-// ---------------------------------------------------------
-// Empty state
-// ---------------------------------------------------------
 
 function EmptyState({ locale }: { locale: Locale }) {
 	return (
@@ -398,10 +370,6 @@ function EmptyState({ locale }: { locale: Locale }) {
 		</div>
 	);
 }
-
-// ---------------------------------------------------------
-// Category section
-// ---------------------------------------------------------
 
 function CategorySection({
 	category,
@@ -464,10 +432,6 @@ function CategorySection({
 		</motion.section>
 	);
 }
-
-// ---------------------------------------------------------
-// Header
-// ---------------------------------------------------------
 
 function Header({
 	status,
@@ -571,9 +535,6 @@ function Header({
 	);
 }
 
-// ---------------------------------------------------------
-// Page
-// ---------------------------------------------------------
 
 export default function Portfolio() {
 	const reduceMotion = Boolean(useReducedMotion());
