@@ -26,7 +26,7 @@ const PROJECT_DATA = {
 	accent: '#C97B87',
 	stack: ['JavaScript'],
 	date: new Date(2026, 7, 1),
-	url: 'another time',
+	url: 'https://addons.opera.com/en/extensions/details/quote-collector/',
 	github: 'https://github.com/YNGZU/quote-collector',
 };
 
@@ -327,7 +327,7 @@ export default function ProjectPage() {
 					<motion.div {...fadeUp(0.23)} className="mt-1 font-mono text-xs">
 						<span className="text-ink-faint">Try it: </span>
 						<a
-							href="#"
+							href="https://addons.opera.com/en/extensions/details/quote-collector/"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="text-ink-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
