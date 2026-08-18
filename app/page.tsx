@@ -35,7 +35,6 @@ function useLocale(): Locale {
 	return locale;
 }
 
-
 // This picks the right plural forms for a given count.
 function pluralize(
 	n: number,
@@ -104,14 +103,19 @@ const CONTACTS = [
 
 const STACK = [
 	'TypeScript',
+	'JavaScript',
+	'Python',
+	'Git',
 	'React',
 	'Next.js',
 	'Node.js',
-	'Python',
+	'Vue',
+	'Flask',
 	'PostgreSQL',
+	'SQLite',
 	'SQL',
-	'Git',
-	'JavaScript',
+	'BootStrap',
+	'TailWindCSS',
 ];
 
 const UPDATED_AT = new Date(2026, 6, 1);
@@ -134,6 +138,11 @@ const CATEGORIES: Category[] = [
 				],
 				date: new Date(2026, 6, 20),
 			},
+			{
+				id: 'mood-news-grid',
+				stack: ['Vue', 'Flask', 'BootStrap', 'SQLite'],
+				date: new Date(2026, 7, 15),
+			},
 		],
 	},
 	{
@@ -149,7 +158,7 @@ const CATEGORIES: Category[] = [
 		projects: [
 			{
 				id: 'quote-collector',
-				stack: ['JavaScript'],
+				stack: ['JavsScript'],
 				date: new Date(2026, 7, 1),
 			},
 		],
@@ -213,6 +222,10 @@ const PROJECT_TEXT: Record<
 			title: 'Site Portfolio',
 			description: 'A website that contains all of my projects.',
 		},
+		'mood-news-grid': {
+			title: 'Mood News Grid',
+			description: 'A website with news for every mood.',
+		},
 		'quote-collector': {
 			title: 'Quote Collector',
 			description:
@@ -224,8 +237,12 @@ const PROJECT_TEXT: Record<
 			title: 'Сайт Портфолио',
 			description: 'Сайт, где собраны все мои проекты.',
 		},
+		'mood-news-grid': {
+			title: 'Mood News Grid',
+			description: 'Сайт с новостями под любое настроние.',
+		},
 		'quote-collector': {
-			title: 'Коллекционер цитат',
+			title: 'Quote Collector',
 			description:
 				'Расширение, которое позволяет создать свою библиотеку цитат.',
 		},
@@ -534,7 +551,6 @@ function Header({
 		</header>
 	);
 }
-
 
 export default function Portfolio() {
 	const reduceMotion = Boolean(useReducedMotion());
